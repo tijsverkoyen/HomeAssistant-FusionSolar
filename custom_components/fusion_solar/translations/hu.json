@@ -1,0 +1,106 @@
+{
+  "title": "Fusion Solar",
+  "config": {
+    "error": {
+      "invalid_type": "Érvénytelen típus, csak a kiosk vagy az openapi használható.",
+      "invalid_credentials": "Nem sikerült a hitelesítés a megadott adatokkal."
+    },
+    "step": {
+      "choose_type": {
+        "description": "A FusionSolar kétféleképpen csatlakoztatható:\n* **Kiosk**: Ez a legegyszerűbb mód, mert (valószínűleg) nem kell hozzá a Huawei Fusion Solarral egyeztetned. Hátránya, hogy a valós idejű adatok csak 30 percenként frissülnek.\n* **OpenAPI**: Ehhez OpenAPI-fiók kell a Huaweitől, cserébe pontosabb valós idejű adatokat kapsz. [További információ]({openapi_help_url}).",
+        "data": {
+          "type": "Válaszd ki, hogyan szeretnél csatlakozni a Fusion Solarhoz"
+        }
+      },
+      "kiosk": {
+        "description": "1. Jelentkezz be a [Huawei FusionSolar portálra]({kiosk_portal_url}).\n2. Ha szükséges, válaszd ki az erőművedet.\n3. Kattints a felül található „Kiosk” gombra.\n4. A megnyíló ablakban a kapcsolóval engedélyezd a kiosk nézetet.",
+        "data": {
+          "name": "Név",
+          "url": "Kiosk URL-je",
+          "add_another": "További kiosk URL hozzáadása"
+        }
+      },
+      "openapi": {
+        "description": "Add meg a Huawei FusionSolartól kapott OpenAPI hitelesítő adatokat.",
+        "data": {
+          "host": "Kiszolgáló",
+          "username": "Felhasználónév",
+          "password": "Jelszó"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_status": {
+        "state": {
+          "0": "offline",
+          "1": "készenlét",
+          "2": "működik",
+          "3": "hibás",
+          "4": "hibernálva"
+        }
+      },
+      "ch_discharge_model": {
+        "state": {
+          "0": "nincs",
+          "1": "kényszerített töltés/kisütés",
+          "2": "időszakos ár szerint",
+          "3": "rögzített töltés/kisütés",
+          "4": "automatikus töltés/kisütés",
+          "5": "teljes betáplálás a hálózatba",
+          "6": "TOU",
+          "7": "távoli ütemezés – legnagyobb önfogyasztás",
+          "8": "távoli ütemezés – teljes betáplálás a hálózatba",
+          "9": "távoli ütemezés – TOU",
+          "10": "AI-energiavezérlés",
+          "11": "távvezérlés – AI-energiavezérlés",
+          "12": "külső fél általi vezérlés"
+        }
+      },
+      "real_health_state": {
+        "state": {
+          "1": "nincs kapcsolat",
+          "2": "hibás",
+          "3": "megfelelő"
+        }
+      },
+      "meter_status": {
+        "state": {
+          "0": "offline",
+          "1": "normál"
+        }
+      },
+      "inverter_state": {
+        "state": {
+          "0": "Készenlét: inicializálás",
+          "1": "Készenlét: szigetelési ellenállás mérése",
+          "2": "Készenlét: napfény érzékelése",
+          "3": "Készenlét: hálózat érzékelése",
+          "256": "Indítás",
+          "512": "Hálózatra kapcsolva",
+          "513": "Hálózatra kapcsolva: korlátozott teljesítmény",
+          "514": "Hálózatra kapcsolva: önkorlátozás",
+          "768": "Leállás: váratlan leállás",
+          "769": "Leállás: leállítási parancs",
+          "770": "Leállás: OVGR",
+          "771": "Leállás: megszakadt kommunikáció",
+          "772": "Leállás: korlátozott teljesítmény",
+          "773": "Leállás: kézi indítás szükséges",
+          "774": "Leállás: DC-kapcsoló lekapcsolva",
+          "1025": "Hálózati szabályozás: cosψ-P görbe",
+          "1026": "Hálózati szabályozás: Q-U görbe",
+          "1280": "Szúrópróba előkészítve",
+          "1281": "Szúrópróba folyamatban",
+          "1536": "Ellenőrzés",
+          "1792": "AFCI önellenőrzés",
+          "2048": "I-V görbe felvétele",
+          "2304": "DC-bemenet érzékelése",
+          "40960": "Készenlét: nincs napfény",
+          "45056": "Megszakadt kommunikáció (a SmartLogger írta)",
+          "49152": "Betöltés (a SmartLogger írta)"
+        }
+      }
+    }
+  }
+}
